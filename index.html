@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anirudh Singh Chouhan</title>
+<meta name="claude:search" content="Personal portfolio website of a software engineer who builds distributed systems. Visitors move a knight across an illustrated chessboard to step through each job, then read about the work, a clinical data pipeline, skills and contact links. Cobalt blue with a coral accent. Also: developer portfolio, online resume, CV site.">
+<meta name="description" content="Anirudh Singh Chouhan, software engineer in Bengaluru. Distributed systems for healthcare, trading and payments.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'><path fill='%231d3fd0' d='M0 0h2v2H0z'/><path fill='%23ff7655' d='M1 0h1v1H1zM0 1h1v1H0z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1130);--ink:light-dark(#0e1638,#eef1ff);--soft:light-dark(#4a5273,#b3bce0);--line:light-dark(#d3daf5,#2a3569);--blue:light-dark(#1d3fd0,#1b37b4);--tint:light-dark(#e6ebff,#151e4b);--coral:#ff7655;--link:light-dark(#1d3fd0,#a9b9ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:24px}
+a{color:var(--link);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}
+.lead{max-width:62ch;margin-top:14px;color:var(--soft)}
+.blue .lead{color:#dfe5ff}
+
+.top{padding-block:0 clamp(28px,4vw,48px)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;padding-block:12px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero .lead{font-size:19px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;border:2px solid #fff;font-weight:700;text-decoration:none}
+.go a:hover{background:#fff;color:#0e1638}
+.go a:first-child{background:var(--coral);border-color:var(--coral);color:#0e1638}
+.go a:first-child:hover{background:#fff;border-color:#fff}
+.board{position:relative}
+.board svg{display:block;width:100%;height:auto;overflow:visible}
+#kn{transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.stop{position:absolute;transform:translate(-50%,0);min-height:44px;padding:0;border:0;background:none;font:700 14px/1 inherit;font-family:inherit;color:#0e1638;cursor:pointer}
+.stop span{display:block;padding:7px 10px;border-radius:5px;background:#fff;white-space:nowrap}
+.stop:hover span{background:#ffd3c7}
+.stop[aria-pressed=true] span{background:var(--coral)}
+#say{min-height:5.4em;margin-top:6px;text-align:center;max-width:52ch;margin-inline:auto}
+#say a{white-space:nowrap}
+#say b{display:block;font-size:19px}
+
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,4vw,64px);padding-block:40px;border-top:2px solid var(--line);scroll-margin-top:16px}
+#jobs{margin-top:40px}
+.big{font-size:clamp(48px,7vw,84px);line-height:1;font-weight:800;letter-spacing:-.04em;margin-bottom:6px}
+.job p{color:var(--soft)}
+.job li{padding-block:12px;border-bottom:1px solid var(--line)}
+.job li:first-child{padding-top:0}.job li:last-child{border:0;padding-bottom:0}
+.meta{margin-top:18px}.meta h3{margin-bottom:4px}
+
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;margin-top:40px}
+.flow li{position:relative;background:#fff;color:#0e1638;border-radius:8px;padding:22px 20px}
+.flow li:nth-child(3){background:var(--coral)}
+.flow li+li::before{content:"";position:absolute;left:-28px;top:50%;width:14px;height:14px;border:solid #fff;border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow h3{font-size:20px;margin-bottom:8px}
+.back{display:flex;align-items:center;gap:14px;margin-top:22px;font-weight:500}
+.back i{flex:1;height:14px;border:solid #fff;border-width:0 0 3px 3px}
+.back i:last-child{border-width:0 3px 3px 0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:44px}
+.notes h3{font-size:20px;margin-bottom:6px}.notes p{color:#dfe5ff}
+
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,72px);margin-top:32px}
+.skills div{border-top:2px solid var(--line);padding-block:18px 26px}
+dt{font-weight:800;font-size:20px;margin-bottom:4px}
+dd{color:var(--soft)}
+
+.tint{background:var(--tint)}
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,72px);margin-top:36px}
+.play h3{margin-bottom:14px}
+.play li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:16px;align-items:baseline;padding-block:10px;border-top:1px solid var(--line)}
+.play b{font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+
+footer .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px;align-items:end}
+footer .mail{display:inline-block;margin-top:18px;font-size:clamp(19px,2.6vw,30px);font-weight:700;overflow-wrap:anywhere}
+footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+
+@media(max-width:860px){.hero,.job,footer .in{grid-template-columns:minmax(0,1fr)}.board{max-width:600px;width:100%;margin:auto}
+.flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow li+li::before{left:50%;top:-26px;transform:translateX(-50%) rotate(135deg)}
+.notes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav{gap:0 18px}nav a:first-child{width:100%}.skills,.play{grid-template-columns:minmax(0,1fr)}.go{gap:8px}.go a{padding:0 14px}.stop{font-size:13px}.stop span{padding:6px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#kn{transition:none}}
+</style>
+</head>
+<body>
+<header class="band blue top"><div class="in">
+<nav aria-label="Main"><a href="#top" id="top">Anirudh Singh Chouhan</a><a href="#work">Work</a><a href="#pipeline">Pipeline</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<div class="hero">
+<div>
+<h1>I build distributed systems that have to stay correct under load.</h1>
+<p class="lead">I’m Anirudh, a software engineer (SDE-II) in Bengaluru. Since 2023 I’ve worked on clinical data, electronic trading and payments, mostly in Go, TypeScript and Java.</p>
+<div class="go"><a href="mailto:anirudhchouhan2002@gmail.com">Email me</a><a href="https://github.com/johnwick771981">GitHub</a><a href="https://www.linkedin.com/in/anirudh-singh-chouhan-4555491b7/">LinkedIn</a></div>
+</div>
+<div>
+<div class="board" id="board"><svg id="art" viewBox="-350 -190 700 590" role="img" aria-label="A chessboard with a white knight that moves between four squares, one for each company"></svg></div>
+<p id="say" aria-live="polite"></p>
+</div>
+</div></div></header>
+
+<main>
+<section class="band" id="work"><div class="in"><h2>Work</h2><div id="jobs"></div></div></section>
+
+<section class="band blue" id="pipeline"><div class="in">
+<h2>How a clinical record moves through the pipeline</h2>
+<p class="lead">At XCaliber Health I own the service that turns six different health record systems into one consistent data layer.</p>
+<ol class="flow">
+<li><h3>Six EHR systems</h3><p>eCW, Athena, Epic, Elation, Experity and PCC, each with its own formats and limits.</p></li>
+<li><h3>Connectors</h3><p>API adapters, direct SQL reads, and HL7 and C-CDA transformers that output FHIR.</p></li>
+<li><h3>Orchestration</h3><p>Go workflows on Temporal across 8 task queues, with Kafka carrying the events.</p></li>
+<li><h3>FHIR R4 server</h3><p>The server of record, with 100+ read and write endpoints for 7 downstream applications.</p></li>
+</ol>
+<p class="back"><i></i><span>Writeback returns updates to the EHRs</span><i></i></p>
+<div class="notes">
+<div><h3>Protecting slow APIs</h3><p>A Redis-backed scheduler throttles workflow starts, so rate-limited EHR APIs aren’t overwhelmed.</p></div>
+<div><h3>Writing back safely</h3><p>A gRPC service and Temporal workflows handle writes and on-demand reads, replacing 100+ manual update steps.</p></div>
+<div><h3>Seeing what’s happening</h3><p>Shared SDKs in Go, JavaScript, Python and Java standardise tracing and 10+ health metrics per service.</p></div>
+</div></div></section>
+
+<section class="band" id="skills"><div class="in"><h2>Skills</h2><dl class="skills" id="sk"></dl></div></section>
+
+<section class="band tint" id="play"><div class="in"><h2>Competitive programming and chess</h2>
+<div class="play">
+<div><h3>Programming</h3><ul>
+<li><b>32nd</b><span>Inter-NIT Codathon 2022, among 5,000+ participants (85th in 2021)</span></li>
+<li><b>2nd</b><span>Code Drishti 2021, NIT Jamshedpur, among 500+ participants</span></li>
+<li><b>1948</b><span>Peak rating on <a href="https://www.codechef.com/users/johnwick771981">CodeChef</a></span></li>
+<li><b>1534</b><span>Peak rating on <a href="https://codeforces.com/profile/johnwick771981">Codeforces</a></span></li></ul></div>
+<div><h3>Chess</h3><ul>
+<li><b>3</b><span>Gold medals, NIT Jamshedpur Sports Fest in 2020, 2022 and 2023</span></li>
+<li><b>MVP</b><span>NIT Jamshedpur Sports Fest 2022</span></li>
+<li><b>2nd</b><span>Parakram, IIT Dhanbad Sports Fest 2023</span></li></ul></div>
+</div></div></section>
+</main>
+
+<footer class="band blue" id="contact"><div class="in">
+<div><h2>Get in touch</h2><a class="mail" href="mailto:anirudhchouhan2002@gmail.com">anirudhchouhan2002@gmail.com</a>
+<p class="lead">B.Tech in Computer Science, National Institute of Technology, Jamshedpur, 2019 to 2023.</p></div>
+<ul><li><a href="https://www.linkedin.com/in/anirudh-singh-chouhan-4555491b7/">LinkedIn</a></li><li><a href="https://github.com/johnwick771981">GitHub</a></li><li><a href="https://www.hackerrank.com/profile/johnwick771981">HackerRank</a></li><li><a href="https://www.geeksforgeeks.org/user/anirudh025/">GeeksforGeeks</a></li></ul>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+// Newest first. "at" is the [column,row] square on the board; consecutive jobs are a legal knight's move apart.
+const jobs=[
+{id:'xcaliber',co:'XCaliber Health',tag:'XCaliber',at:[5,0],role:'Software Development Engineer II',when:'Dec 2025 to present, Bengaluru',big:'100K+',cap:'clinical transactions a day',say:'Connecting six health record systems to one FHIR data layer.',pts:[
+'Own the core interoperability pipeline in production, from design docs through Helm and ArgoCD deployments to on-call.',
+'Led development of the FHIR server of record, a 28-package TypeScript monorepo that sustains 50K+ requests an hour and 100 concurrent reads and writes per EHR.',
+'Designed and shipped connectors including an Athena v3 to v2 adapter, a direct SQL read path for eCW and a Snowflake connector.',
+'Wrote the platform’s executable API spec, 80+ requests used to regression test the FHIR R4 surface.']},
+{id:'deshaw',co:'The D. E. Shaw Group',tag:'D. E. Shaw',at:[3,1],role:'Senior Member Technical (SDE-II)',when:'Jul 2025 to Dec 2025, Bengaluru',big:'5M+',cap:'messages a second',say:'Low-latency messaging for an electronic trading platform.',pts:[
+'Cut end-to-end latency by about 35% on a distributed messaging system over TCP and multicast, using zero-copy buffer management and batching.',
+'Implemented replay, retransmission and heartbeat monitoring across 100+ namespaces, with fully ordered delivery and 99.99% message durability.',
+'Built resolver and session logic for thousands of concurrent clients: namespace resolution in under 2 ms, and 40%+ faster recovery after a lost session.',
+'Automated deployment, configuration and monitoring, reducing manual setup time by 80%.']},
+{id:'amazon',co:'Amazon',tag:'Amazon',at:[2,3],role:'Software Development Engineer I',when:'Jan 2024 to Apr 2025, Hyderabad',big:'95%',cap:'fewer runtime errors, with new metrics, alarms and logs',say:'Payment features, from installments and net banking to refunds.',pts:[
+'Developed payment features including installments, net banking, cashback, rewards and refunds, impacting 100K+ customer contacts a minute.',
+'Built GraphQL APIs on Amazon’s internal Java contract framework, speeding up the rollout of new payment methods.',
+'Raised the team’s CI/CD pipeline score from 40% to 85% by fixing flaky tests, tightening build steps and adding alerts.',
+'Resolved 200+ on-call tickets, including high-severity incidents.']},
+{id:'ge',co:'GE Healthcare',tag:'GE',at:[1,5],role:'Software Engineer, previously Edison Engineering Intern',when:'Aug to Dec 2023, and May to Jul 2022, Bengaluru',big:'200K+',cap:'clinical users of the MRI reporting platform',say:'Micro-frontends for a next-generation MRI reporting platform.',pts:[
+'Built micro-frontends and user workflows in React and TypeScript, including a new Report Summary section.',
+'Added automated acceptance tests and performance metrics with Nightwatch, reducing UI-related production issues by 90%.',
+'As an intern, wrote the guide to proxy-server detection that became standard onboarding for 1K+ engineers.']}];
+
+$('jobs').innerHTML=jobs.map(j=>`<article class="job" id="${j.id}"><div><div class="big">${j.big}</div><p>${j.cap}</p><div class="meta"><h3>${j.co}</h3><p>${j.role}<br>${j.when}</p></div></div><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></article>`).join('');
+
+$('sk').innerHTML=[
+['Languages','Go, Java, TypeScript, JavaScript, Python, C++'],
+['Distributed systems','Temporal, Kafka, gRPC, REST, GraphQL, Redis, Svix webhooks'],
+['Cloud and delivery','AWS (Lambda, S3, DynamoDB, CloudWatch), Docker, Kubernetes, Helm, ArgoCD'],
+['Observability','OpenTelemetry, Prometheus, Grafana'],
+['Databases','PostgreSQL, MySQL, MSSQL, DynamoDB, Snowflake'],
+['Web and automation','Node.js, Express, React, Playwright, Puppeteer']
+].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+// Board: isometric, light from the left.
+const W=52,H=29,N=6,X=(c,r)=>(c-r)*W,Y=(c,r)=>(c+r+1)*H; // centre of a square
+const quad=(c,r,f)=>{const x=X(c,r),y=Y(c,r);return `<path d="M${x} ${y-H}L${x+W} ${y}L${x} ${y+H}L${x-W} ${y}Z" fill="${f}"/>`};
+let s=`<ellipse cx="0" cy="${N*H+34}" rx="345" ry="196" fill="#1631a8"/>`;
+const e=N*W,m=N*H,b=2*N*H;
+s+=`<path d="M${-e} ${m}L0 ${b}V${b+24}L${-e} ${m+24}Z" fill="#aebcf5"/><path d="M${e} ${m}L0 ${b}V${b+24}L${e} ${m+24}Z" fill="#0f2382"/>`;
+for(let r=0;r<N;r++)for(let c=0;c<N;c++)s+=quad(c,r,jobs.some(j=>j.at[0]==c&&j.at[1]==r)?'#ff7655':(c+r)%2?'#5f7cf0':'#f4f6ff');
+const route=[...jobs].reverse().map(j=>j.at);
+let d=`M${X(...route[0])} ${Y(...route[0])}`;
+route.slice(1).forEach(([c,r],i)=>{const [a,q]=route[i];const k=Math.abs(c-a)>Math.abs(r-q)?[c,q]:[a,r];d+=`L${X(...k)} ${Y(...k)}L${X(c,r)} ${Y(c,r)}`});
+s+=`<path d="${d}" fill="none" stroke="#0e1638" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+const shade=(x,y,w)=>`<path d="M${x-w} ${y}Q${x} ${y+w*.62} ${x+w*2.3} ${y+w*.35}Q${x+w*1.6} ${y-w*.5} ${x} ${y-w*.5}Z" fill="#0e1638" opacity=".28"/>`;
+// Turned pieces are symmetrical: draw the left profile, mirror it, then shade the right side.
+const turned=(x,y,k,p,top='')=>`${shade(x,y,24*k)}<g transform="translate(${x} ${y}) scale(${k})"><path d="${p}" fill="#3a52b8"/><path d="${p}" fill="#0e1638" transform="scale(-1 1)"/>${top}<path d="M-24 -4Q0 8 24 -4" fill="none" stroke="#5f7cf0" stroke-width="2"/></g>`;
+const pawn='M.5 9Q-28 8 -28 -4Q-28 -14 -18 -18Q-9 -32 -8 -52L-17 -56Q-17 -62 -10 -63A19 19 0 0 1 .5 -98Z';
+const king='M.5 9Q-32 8 -32 -4Q-32 -15 -22 -20Q-10 -46 -11 -96L-21 -101Q-21 -108 -13 -110L-23 -146Q-12 -156 .5 -156Z';
+s+=turned(X(0,0),Y(0,0),1.05,king,'<path d="M-4 -154V-164H-13V-172H-4V-182H4V-172H13V-164H4V-154Z" fill="#8ea2ec"/>');
+s+=turned(X(0,2),Y(0,2),.9,pawn);
+const horse='M-36 6C-36 -14 -20 -30 -16 -56C-27 -50 -36 -48 -42 -41C-51 -33 -64 -43 -61 -56C-59 -72 -43 -86 -36 -106C-33 -119 -27 -127 -20 -132L-17 -152L-2 -138C31 -131 47 -100 44 -60C42 -34 32 -16 37 6Z';
+const knight=`<g id="kn">${shade(0,0,38)}<path d="M-46 2Q-46 -12 0 -12T46 2V12Q46 28 0 28T-46 12Z" fill="#c3cef8"/><path d="M0 -12Q46 -12 46 2V12Q46 28 0 28Q24 14 14 -12Z" fill="#8ea2ec"/><path d="${horse}" fill="#fff"/><path d="M-2 -138C31 -131 47 -100 44 -60C42 -34 32 -16 37 6H12C8 -18 24 -40 24 -70C24 -102 12 -124 -2 -138Z" fill="#aebcf5"/><path d="M-16 -56C-4 -62 4 -72 5 -86" fill="none" stroke="#8ea2ec" stroke-width="5" stroke-linecap="round"/><path d="M-34 -98Q-26 -108 -17 -101Q-25 -94 -34 -98Z" fill="#0e1638"/><circle cx="-52" cy="-55" r="3" fill="#0e1638"/></g>`;
+s+=knight+turned(X(5,5),Y(5,5),.72,pawn);
+$('art').innerHTML=s;
+
+const show=j=>{const [c,r]=j.at;$('kn').style.transform=`translate(${X(c,r)}px,${Y(c,r)-8}px)`;
+$('say').innerHTML=`<b>${j.co}</b>${j.say} <a href="#${j.id}">Read more</a>`;
+document.querySelectorAll('.stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===j.id))};
+[...jobs].reverse().forEach(j=>{const b=document.createElement('button');b.type='button';b.className='stop';b.dataset.i=j.id;b.innerHTML=`<span>${j.tag}</span>`;
+b.setAttribute('aria-label','Move the knight to '+j.co);
+b.style.left=(X(...j.at)+350)/7+'%';b.style.top=(Y(...j.at)+24+190)/5.9+'%';b.onclick=()=>show(j);$('board').append(b)});
+show(jobs[0]);
+}
+</script>
+</body>
+</html>
