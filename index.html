@@ -75,16 +75,16 @@ dt{font-weight:800;font-size:20px;margin-bottom:4px}
 dd{color:var(--soft)}
 
 .tint{background:var(--tint)}
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(24px,5vw,72px);margin-top:36px;align-items:start}
-.proj p,.more p{color:var(--soft)}.proj p+p,.more p+p{margin-top:14px}.proj h3,.more h3{margin-bottom:8px}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,72px);margin-top:48px;padding-top:36px;border-top:2px solid var(--line)}
-.proj p.big{color:var(--ink);margin:22px 0 6px}.proj .big+p{margin-top:0}
+.proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(24px,5vw,72px);margin-top:40px;padding-top:40px;border-top:2px solid var(--line);align-items:start}
+.proj p{color:var(--soft)}.proj p+p{margin-top:12px}.proj h3{font-size:28px;margin-bottom:10px}
+.proj p.big{color:var(--ink);font-size:clamp(44px,5vw,64px);margin:24px 0 6px}.proj .big+p{margin-top:0}
+.proj .made{color:var(--ink);font-weight:500;margin-top:18px}
+.tell p{max-width:66ch}.tell h4{margin:28px 0 6px;font-size:19px;line-height:1.25;font-weight:800}.tell h4:first-child{margin-top:0}.tell .cmp{margin-top:14px}
 .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .cmp{width:100%;border-collapse:collapse;background:var(--bg);border-radius:8px;overflow:hidden}
-.cmp caption{text-align:left;font-weight:800;font-size:20px;padding-bottom:12px}
 .cmp th,.cmp td{width:50%;text-align:left;vertical-align:top;padding:16px 20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .cmp thead th{border:0;font-weight:700}
-.cmp td:last-child{background:var(--coral);color:#0e1638;font-weight:500}
+.cmp:not(.plain) td:last-child,.cmp .bad{background:var(--coral);color:#0e1638;font-weight:500}.plain td:last-child{font-weight:700}
 .play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,72px);margin-top:36px}
 .play h3{margin-bottom:14px}
 .play li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:16px;align-items:baseline;padding-block:10px;border-top:1px solid var(--line)}
@@ -97,7 +97,7 @@ footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:5
 @media(max-width:860px){.hero,.job,.proj,footer .in{grid-template-columns:minmax(0,1fr)}.board{max-width:600px;width:100%;margin:auto}
 .flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow li+li::before{left:50%;top:-26px;transform:translateX(-50%) rotate(135deg)}
 .notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav{gap:0 13px}nav a:first-child{width:100%}.skills,.play,.more{grid-template-columns:minmax(0,1fr)}.go{gap:8px}.go a{padding:0 14px}.stop{font-size:13px}.stop span{padding:6px 7px}}
+@media(max-width:600px){nav{gap:0 13px}nav a:first-child{width:100%}.skills,.play{grid-template-columns:minmax(0,1fr)}.go{gap:8px}.go a{padding:0 14px}.stop{font-size:13px}.stop span{padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#kn{transition:none}}
 </style>
 </head>
@@ -137,26 +137,53 @@ footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:5
 
 <section class="band tint" id="projects"><div class="in">
 <h2>Projects</h2>
-<div class="proj">
-<div><h3>ccda-lossbench</h3><p>An open-source checker that finds clinical facts lost when medical records are converted from C-CDA to FHIR.</p>
+<article class="proj">
+<div><h3>ccda-lossbench</h3><p>Finds the clinical facts that go missing when medical records are converted from one standard to another.</p>
 <p class="big">13 of 625</p><p>facts were lost, changed or misplaced when I ran one open-source converter on HL7’s public example records.</p>
-<p>A converted record can be valid FHIR and still be missing a drug. The checker compares both sides, points to the source line behind each loss and can fail a CI build. It’s written in Python with no dependencies, and works with any converter’s output.</p>
-<p>To test it, I removed 625 facts from correct output one at a time. It caught all of them, with no false alarms.</p>
+<p class="made">Python, standard library only</p>
 <p class="links"><a href="https://github.com/johnwick771981/ccda-lossbench">Code on GitHub</a><a href="https://github.com/johnwick771981/ccda-lossbench/blob/main/FINDINGS.md">Read the findings</a></p></div>
-<table class="cmp"><caption>Three of the losses it found</caption><thead><tr><th scope="col">Original record</th><th scope="col">After conversion</th></tr></thead><tbody>
+<div class="tell">
+<h4>The problem</h4><p>Hospitals exchange patient summaries as C-CDA, while newer software reads FHIR. When a converter drops a drug or a diagnosis, the output is still valid FHIR, so validators don’t notice.</p>
+<h4>How it works</h4><p>It reads the original and the converted record, pairs up medications, allergies, problems and lab results, and checks every code, date, dose and status. Each loss is ranked by severity and traced to its line in the source. It works with any converter and can fail a CI build.</p>
+<h4>What it found</h4><p>Six separate bugs behind those 13 facts, each checked by hand. These are three of them.</p>
+<table class="cmp"><thead><tr><th scope="col">Original record</th><th scope="col">After conversion</th></tr></thead><tbody>
 <tr><td>Discharge prescription for ibuprofen 600 mg</td><td>No prescription, only a mention in the narrative text</td></tr>
 <tr><td>Severity: moderate to severe</td><td>No severity</td></tr>
 <tr><td>A drug mixture, listed by name</td><td>“Medication information not provided”</td></tr>
 </tbody></table>
-</div>
-<div class="more">
-<div><h3>unstuck</h3><p>An AI agent that investigates payments that go wrong, such as double charges and refunds that timed out. It can only propose a fix. Separate code looks everything up again before any money moves.</p>
-<p>In 320 simulated cases, a deliberately gullible test agent wrongly sent ₹3,10,530 with those checks off and nothing with them on. Killing the program mid-refund still pays exactly once. Built in TypeScript with SQLite.</p>
+<h4>How I tested the checker</h4><p>I removed 625 facts from correct output, one at a time. It noticed every one, with no false alarms.</p>
+</div></article>
+
+<article class="proj">
+<div><h3>unstuck</h3><p>An AI agent that investigates payments that go wrong, and can never move money on its own word.</p>
+<p class="big">₹0</p><p>sent wrongly without a person across 320 simulated cases, even by a test agent built to believe every customer.</p>
+<p class="made">TypeScript, Node.js, SQLite, Claude API, MCP</p>
 <p class="links"><a href="https://github.com/johnwick771981/unstuck">Code on GitHub</a></p></div>
-<div><h3>Clinical Evidence Engine</h3><p>Reads a stream of patient events and reports which clinical rules are true, since when, and which records prove it. It handles duplicates, late arrivals and corrections that arrive before the record they correct.</p>
-<p>When data is missing it answers “insufficient evidence” instead of guessing. Shuffling the order of events doesn’t change the final result. Python, standard library only.</p>
+<div class="tell">
+<h4>The problem</h4><p>A customer is charged twice, or a refund times out and nobody knows whether it was paid. An AI agent is good at working out what happened, but it can be fooled by a message, and a careless retry pays twice.</p>
+<h4>How it works</h4><p>The agent reads the message, compares the payment provider’s records with the shop’s ledger and proposes one action. Separate code looks every fact up again before anything happens, and larger refunds wait for a person.</p>
+<p>Money is reserved before a refund is sent. If the answer never comes back, the refund is treated as unknown, not failed, until the provider confirms what happened.</p>
+<h4>What the checks change</h4>
+<table class="cmp plain"><thead><tr><th scope="col">Test agent</th><th scope="col">Sent wrongly</th></tr></thead><tbody>
+<tr><td>Believes every customer, checks off</td><td class="bad">₹3,10,530</td></tr>
+<tr><td>Believes every customer, checks on</td><td>₹0</td></tr>
+<tr><td>Fixed rules, checks on (280 of 320 right)</td><td>₹0</td></tr>
+</tbody></table>
+<h4>How I tested it</h4><p>The tests kill the program in the middle of a refund and race six processes for the same money. The customer is still paid exactly once. The payment provider is simulated, and scoring the Claude agent on the live API is the next step.</p>
+</div></article>
+
+<article class="proj">
+<div><h3>Clinical Evidence Engine</h3><p>Follows a stream of patient events and shows which clinical rules are true, since when, and which records prove it.</p>
+<p class="big">27,000</p><p>events a second on a laptop, with every alert traceable to its source records.</p>
+<p class="made">Python, standard library only</p>
 <p class="links"><a href="https://github.com/johnwick771981/clinical-evidence-engine">Code on GitHub</a></p></div>
-</div></div></section>
+<div class="tell">
+<h4>The problem</h4><p>Clinical data arrives late, twice, out of order and with corrections. A simple rule engine then raises alerts from stale values, or treats a missing result as a normal one.</p>
+<h4>How it works</h4><p>Events are never overwritten. Corrections are applied when a record is read, even if they arrive before the record they correct. Every rule has three possible answers: supported, not met, or insufficient evidence. New rules are added as data, without touching the code.</p>
+<p>It also reads clinical notes and flags where they disagree with the structured record, such as a note saying metformin was stopped while the record says it’s active.</p>
+<h4>How I tested it</h4><p>It gives the right alerts for all 10 synthetic patients, and shuffling the order of events doesn’t change the final result. Reading notes is the weak spot: on 15 new sentences it scored an F1 of 0.58, because it only knows the words it was given.</p>
+</div></article>
+</div></section>
 
 <section class="band" id="skills"><div class="in"><h2>Skills</h2><dl class="skills" id="sk"></dl></div></section>
 
