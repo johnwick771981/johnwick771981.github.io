@@ -75,6 +75,15 @@ dt{font-weight:800;font-size:20px;margin-bottom:4px}
 dd{color:var(--soft)}
 
 .tint{background:var(--tint)}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(24px,5vw,72px);margin-top:36px;align-items:start}
+.proj p{color:var(--soft)}.proj p+p{margin-top:14px}
+.proj .big{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.cmp{width:100%;border-collapse:collapse;background:var(--bg);border-radius:8px;overflow:hidden}
+.cmp caption{text-align:left;font-weight:800;font-size:20px;padding-bottom:12px}
+.cmp th,.cmp td{width:50%;text-align:left;vertical-align:top;padding:16px 20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.cmp thead th{border:0;font-weight:700}
+.cmp td:last-child{background:var(--coral);color:#0e1638;font-weight:500}
 .play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(24px,5vw,72px);margin-top:36px}
 .play h3{margin-bottom:14px}
 .play li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:16px;align-items:baseline;padding-block:10px;border-top:1px solid var(--line)}
@@ -84,16 +93,16 @@ footer .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36
 footer .mail{display:inline-block;margin-top:18px;font-size:clamp(19px,2.6vw,30px);font-weight:700;overflow-wrap:anywhere}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
 
-@media(max-width:860px){.hero,.job,footer .in{grid-template-columns:minmax(0,1fr)}.board{max-width:600px;width:100%;margin:auto}
+@media(max-width:860px){.hero,.job,.proj,footer .in{grid-template-columns:minmax(0,1fr)}.board{max-width:600px;width:100%;margin:auto}
 .flow{grid-template-columns:minmax(0,1fr);gap:34px}.flow li+li::before{left:50%;top:-26px;transform:translateX(-50%) rotate(135deg)}
 .notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav{gap:0 18px}nav a:first-child{width:100%}.skills,.play{grid-template-columns:minmax(0,1fr)}.go{gap:8px}.go a{padding:0 14px}.stop{font-size:13px}.stop span{padding:6px 7px}}
+@media(max-width:600px){nav{gap:0 13px}nav a:first-child{width:100%}.skills,.play{grid-template-columns:minmax(0,1fr)}.go{gap:8px}.go a{padding:0 14px}.stop{font-size:13px}.stop span{padding:6px 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#kn{transition:none}}
 </style>
 </head>
 <body>
 <header class="band blue top"><div class="in">
-<nav aria-label="Main"><a href="#top" id="top">Anirudh Singh Chouhan</a><a href="#work">Work</a><a href="#pipeline">Pipeline</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#top" id="top">Anirudh Singh Chouhan</a><a href="#work">Work</a><a href="#pipeline">Pipeline</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 <div class="hero">
 <div>
 <h1>I build distributed systems that have to stay correct under load.</h1>
@@ -123,6 +132,21 @@ footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:5
 <div><h3>Protecting slow APIs</h3><p>A Redis-backed scheduler throttles workflow starts, so rate-limited EHR APIs aren’t overwhelmed.</p></div>
 <div><h3>Writing back safely</h3><p>A gRPC service and Temporal workflows handle writes and on-demand reads, replacing 100+ manual update steps.</p></div>
 <div><h3>Seeing what’s happening</h3><p>Shared SDKs in Go, JavaScript, Python and Java standardise tracing and 10+ health metrics per service.</p></div>
+</div></div></section>
+
+<section class="band tint" id="project"><div class="in">
+<h2>ccda-lossbench</h2>
+<p class="lead">An open-source checker that finds clinical facts lost when medical records are converted from C-CDA to FHIR.</p>
+<div class="proj">
+<div><p class="big">13 of 625</p><p>facts were lost, changed or misplaced when I ran one open-source converter on HL7’s public example records.</p>
+<p>A converted record can be valid FHIR and still be missing a drug. The checker compares both sides, points to the source line behind each loss and can fail a CI build. It’s written in Python with no dependencies, and works with any converter’s output.</p>
+<p>To test it, I removed 625 facts from correct output one at a time. It caught all of them, with no false alarms.</p>
+<p class="links"><a href="https://github.com/johnwick771981/ccda-lossbench">Code on GitHub</a><a href="https://github.com/johnwick771981/ccda-lossbench/blob/main/FINDINGS.md">Read the findings</a></p></div>
+<table class="cmp"><caption>Three of the losses it found</caption><thead><tr><th scope="col">Original record</th><th scope="col">After conversion</th></tr></thead><tbody>
+<tr><td>Discharge prescription for ibuprofen 600 mg</td><td>No prescription, only a mention in the narrative text</td></tr>
+<tr><td>Severity: moderate to severe</td><td>No severity</td></tr>
+<tr><td>A drug mixture, listed by name</td><td>“Medication information not provided”</td></tr>
+</tbody></table>
 </div></div></section>
 
 <section class="band" id="skills"><div class="in"><h2>Skills</h2><dl class="skills" id="sk"></dl></div></section>
